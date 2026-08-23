@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+    <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+
+    <!-- Dedicated, append-only record of every question asked and answer given.
+         Anchored to the JVM's working directory at startup (${user.dir}) rather than left as a
+         bare relative filename - a bare "ask-me.log" still resolves relative to whatever directory
+         the process happens to be launched from (a shell's cwd, an IDE run config's working
+         directory, ...), so "ask-me.log" in the project root can silently be the wrong file, or
+         never get created there at all, if launched from somewhere else. RfcQaService also logs
+         this resolved absolute path at startup so it's never a mystery which file is being written. -->
+    <appender name="QA_LOG" class="ch.qos.logback.core.FileAppender">
+        <file>${user.dir}/ask-me.log</file>
+        <append>true</append>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss}%n%msg%n%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- additivity=false: Q&amp;A entries go only to ask-me.log, not the console/app log. -->
+    <logger name="askme.qa" level="INFO" additivity="false">
+        <appender-ref ref="QA_LOG"/>
+    </logger>
+</configuration>

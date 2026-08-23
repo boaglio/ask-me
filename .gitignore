@@ -1,0 +1,6 @@
+target/
+models/
+*.log
+.idea/
+*.iml
+*.zip
