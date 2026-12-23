@@ -7,7 +7,7 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.1.1</version>
+    <version>4.1.4</version>
     <relativePath/>
   </parent>
 
@@ -20,7 +20,19 @@
   <properties>
     <java.version>25</java.version>
     <jlama.version>0.8.4</jlama.version>
+    <jinjava.version>2.8.5</jinjava.version>
   </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <!-- Pulled in by jlama-core at 2.7.2, which has known sandbox bypasses (GHSA-gjx9-j8f8-7j74, GHSA-m49c-g9wr-hv6v) -->
+      <dependency>
+        <groupId>com.hubspot.jinjava</groupId>
+        <artifactId>jinjava</artifactId>
+        <version>${jinjava.version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
 
   <dependencies>
     <dependency>
