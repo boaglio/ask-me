@@ -347,7 +347,7 @@ public class RfcQaService {
 
         PromptContext promptContext = promptSupport.builder()
             .addSystemMessage(systemPrompt)
-            .addUserMessage(question)
+            .addUserMessage(neutralizeTemplateSyntax(question))
             .build();
 
         // JLama's `ntokens` argument is a TOTAL budget (prompt + completion) that the
@@ -363,6 +363,15 @@ public class RfcQaService {
         }
 
         return model.generate(UUID.randomUUID(), promptContext, temperature, ntokens);
+    }
+
+    /**
+     * JLama renders the chat prompt with Jinjava, which also evaluates template code found inside
+     * the messages themselves: a question containing "{{ 7*7 }}" reached the model as "49". Splitting
+     * the opening delimiters ("{{", "{%", "{#") keeps the question readable but no longer executable.
+     */
+    static String neutralizeTemplateSyntax(String text) {
+        return text.replaceAll("\\{(?=[{%#])", "{ ");
     }
 
     /** Splits text on blank lines and greedily packs paragraphs into ~CHUNK_CHAR_LIMIT-sized chunks. */
